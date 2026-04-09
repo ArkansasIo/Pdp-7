@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDP-7 Emulator UI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>PDP-7 Emulator UI</h1>
+      <p>Run PDP-7 programs from the browser, inspect registers, and view console output.</p>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Program</h2>
+        <div class="actions">
+          <button id="helloButton">Run Hello World</button>
+          <button id="runButton">Run Program</button>
+          <button id="clearOutput">Clear Output</button>
+        </div>
+      </div>
+      <textarea id="programInput" spellcheck="false"></textarea>
+      <div class="hint">Enter one PDP-7 word per line. Use octal literals like <code>0o7200</code>, <code>0o20004</code>, or decimals.</div>
+    </section>
+
+    <section class="panel split">
+      <div class="subpanel">
+        <h2>Registers</h2>
+        <div class="registers">
+          <div><strong>PC</strong><span id="regPc">0o0</span></div>
+          <div><strong>AC</strong><span id="regAc">0o0</span></div>
+          <div><strong>MQ</strong><span id="regMq">0o0</span></div>
+          <div><strong>Link</strong><span id="regLink">0</span></div>
+          <div><strong>Steps</strong><span id="regSteps">0</span></div>
+        </div>
+      </div>
+      <div class="subpanel">
+        <h2>Console Output</h2>
+        <pre id="consoleOutput"></pre>
+      </div>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
